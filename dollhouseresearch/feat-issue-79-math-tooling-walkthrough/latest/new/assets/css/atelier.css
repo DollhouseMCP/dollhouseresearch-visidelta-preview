@@ -966,6 +966,10 @@ main {
   padding: 1rem 0;
 }
 
+.math-evidence var {
+  padding-right: 0.06em;
+}
+
 .math-evidence code,
 .math-walkthrough p code {
   overflow-wrap: anywhere;

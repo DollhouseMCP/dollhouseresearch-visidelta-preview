@@ -173,9 +173,13 @@
 
   <p><strong>Verification.</strong> Lean 4 and local Linux Comparator cover the main theorem, with Nanoda disabled. Hosted CI run #48262301160 checks source hygiene, patch integrity, and PDF compilation.</p>
 
-  <p><strong>Replay.</strong> Apply <code>same-base.patch</code> to upstream <code>3344da599</code> to reproduce proof revision <code>62252c6d5</code>. Build <code>OAI.NumberTheory.PiExponent.SameBase.Main</code>, run the axiom check in <code>FinalChecks.lean</code>, and replay the main challenge and positive and negative controls with the pinned Linux Comparator harness.</p>
+  <p><strong>Replay.</strong> Apply <code>same-base.patch</code> to upstream <code>3344da59</code> to reproduce proof revision <code>62252c6d</code>. Build <code>OAI.NumberTheory.PiExponent.SameBase.Main</code>, run the axiom check in <code>checks/FinalChecks.lean</code>, and replay the main challenge and positive and negative controls with the pinned Linux Comparator harness.</p>
 
   <p><strong>Patch SHA-256</strong> <code>b6ce2bdee1c66933d082f8da73e0b9216a5b754eac0c3caf45871ef1696608bc</code></p>
+
+  <ul>
+    <li><a href="https://github.com/DollhouseMCP/pi-same-base/blob/fcf8941ed518ec821f4f94f0fe47df347a0bf5e8/README.md">Build instructions</a> · <a href="https://github.com/DollhouseMCP/pi-same-base/blob/fcf8941ed518ec821f4f94f0fe47df347a0bf5e8/same-base.patch">same-base.patch</a> · <a href="https://github.com/DollhouseMCP/pi-same-base/blob/fcf8941ed518ec821f4f94f0fe47df347a0bf5e8/checks/FinalChecks.lean">checks/FinalChecks.lean</a> · <a href="https://github.com/DollhouseMCP/pi-same-base/tree/fcf8941ed518ec821f4f94f0fe47df347a0bf5e8/comparator/">Comparator harness</a> · <a href="https://github.com/DollhouseMCP/pi-same-base/blob/fcf8941ed518ec821f4f94f0fe47df347a0bf5e8/RESULT.md">Verification result</a> · <a href="https://github.com/DollhouseMCP/pi-same-base/actions/runs/48262301160">Hosted CI run</a></li>
+  </ul>
 
 </section>
 
@@ -192,7 +196,7 @@
 
   <p>Each Ridout bound applies to every finite prime set and ε &gt; 0, all integers <var>p</var>, and sufficiently large positive written denominators <var>q</var>. The error exceeds <var>s</var><sub><var>S</var></sub>(<var>q</var>) · <var>q</var><sup>−(2 + ε)</sup>, where <var>s</var><sub><var>S</var></sub>(<var>q</var>) is the part supported on primes in <var>S</var>. The fixed-base and finite-prime variants give error &gt; <var>q</var><sup>−ν</sup> for 0 ≤ δ ≤ 1 and ν &gt; 1 + δ when the multiplier <var>c</var> or the prime-to-<var>S</var> part <var>q</var>/<var>s</var><sub><var>S</var></sub>(<var>q</var>) is at most <var>q</var><sup>δ</sup>. Fixed-base denominators have the form <var>c</var><var>b</var><sup><var>n</var></sup> with integers <var>b</var> ≥ 2 and <var>c</var> ≥ 1.</p>
 
-  <p><strong>Verification.</strong> Hosted Lean 4 run #48310238310 audited 35 declarations. A separate local Nanoda replay checked 116,088 declarations with zero errors. The local receipt in merged <code>d87b787f</code> identifies proof revision <code>1e770a303d116f29242a48e9bd4061c6b9fdfed6</code>.</p>
+  <p><strong>Verification.</strong> Hosted Lean 4 run #48310238310 audited 35 declarations. A separate local Nanoda replay checked 116,088 declarations with zero errors. The local receipt in merged <code>d87b787f</code> identifies proof revision <code>1e770a30</code>.</p>
 
   <p><strong>Replay.</strong> At the proof revision, follow the pinned build commands and run <code>lake env lean Axioms.lean</code> and <code>lake env lean Controls.lean</code>. Use the exporter and Nanoda revisions in the local receipt. Export the <code>#print axioms</code> targets from <code>ArctanPartlySmooth.Final</code> in file order, then run Nanoda with the receipt’s options and three permitted axioms.</p>
 
@@ -214,7 +218,7 @@
 
   <p><strong>Verification.</strong> Milestone 7 is merged. Hosted Lean 4 run #48369844979 audited 90 declarations, including all 68 exported endpoints. Hosted Nanoda checked 124,945 declarations with zero errors.</p>
 
-  <p><strong>Replay.</strong> Use hosted checkout <code>16acd2619432986508f3e0d30b8ca6a5ac614be2</code> to reproduce the hosted digest. Follow the workflow to fetch the frozen dependency, build Lean and run the audits, then run <code>scripts/check_external_kernel.sh</code> with the pinned exporter, Nanoda checkout, and an output directory. The script exports the public endpoints listed in <code>Axioms.lean</code>, hashes the export, and invokes Nanoda.</p>
+  <p><strong>Replay.</strong> After cloning, run <code>git checkout 81293145</code> to use the merged Milestone 7 commit on <code>main</code>. It contains the same proof and replay inputs as proof head <code>292bf715</code>, whose file tree matches the hosted test merge <code>16acd261</code>. Follow the workflow to fetch the frozen dependency, build Lean and run the audits, then run <code>scripts/check_external_kernel.sh</code> with the pinned exporter, Nanoda checkout, and an output directory. The script exports the public endpoints listed in <code>Axioms.lean</code>, hashes the export, and invokes Nanoda.</p>
 
   <p><strong>Hosted export SHA-256</strong> <code>99e384863a2d4f8f5c7e79155079ec12b779eb7cccbc6440e5f737f4580279c5</code></p>
 
