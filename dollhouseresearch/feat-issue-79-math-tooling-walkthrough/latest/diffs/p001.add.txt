@@ -1,0 +1,13 @@
+description: Papers, formal verification, and architecture research from Dollhouse Research.
+## Mathematical research {#mathematical-research}
+{% assign walkthrough = site.data.research_cards | where: "featured", true | first %}
+<div class="math-feature">
+  {% include research/card.html card=walkthrough %}
+</div>
+<div class="math-paper-grid">
+  {% for paper in site.data.mathematical_papers %}
+  {% include research/mathematical-paper.html paper=paper walkthrough=walkthrough.href %}
+  {% endfor %}
+## Notes and Proposals
+  {% unless card.featured or card.href == masgain.page_url %}
+  {% include research/card.html card=card %}

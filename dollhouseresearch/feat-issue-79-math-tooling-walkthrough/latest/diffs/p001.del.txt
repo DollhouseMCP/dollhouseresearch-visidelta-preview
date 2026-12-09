@@ -1,0 +1,9 @@
+description: Research notes, proposal papers, and architecture framing from Dollhouse Research.
+## Notes and Proposals
+  {% unless card.href == masgain.page_url %}
+  <article class="card {{ card.card_class }} reveal" data-card-link="{{ card.href | relative_url }}">
+    <span class="pill">{{ card.pill }}</span>
+    <div class="card-family card-family-{{ card.card_class | replace: 'card-', '' }}" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h3>{{ card.title }}</h3>
+    <p>{{ card.summary }}</p>
+  </article>
