@@ -1,0 +1,83 @@
+---
+title: Mathematical Tooling & Formal Verification
+description: From mathematical exploration to Lean 4 kernel checking, independent replay, and auditing the claims in three research papers.
+main_class: prose math-walkthrough
+permalink: /research/mathematical-tooling/
+og_type: article
+<!-- cspell:words propext Nanoda redteam approximants Ridout arctan arccos arcsin leveque siegel siegellandau -->
+[Research]({{ '/research/' | relative_url }})
+# Mathematical Tooling &amp; Formal Verification
+How do we tell whether a claim in a paper is exactly what a proof establishes? We formalize the statement, check it in Lean 4, replay the proof within the scope of each verification run, and audit the paper against the checked result.
+<ul class="math-links math-jump" role="list" aria-label="On this page">
+  <li><a href="#workflow">The four stages</a></li>
+  <li><a href="#alignment">Alignment examples</a></li>
+  <li><a href="#independent-verification">How to independently verify</a></li>
+</ul>
+## From idea to checked claim {#workflow}
+<ol class="math-pipeline" role="list">
+  <li>
+    <span class="math-step" aria-hidden="true">1</span>
+    <h3>Idea exploration</h3>
+    <p>DollhouseMCP portable expert ensembles coordinate work across OpenAI Codex, Anthropic Claude, and Google Antigravity. They survey prior work, challenge candidate extensions, and identify dead ends before committing to a formal statement.</p>
+  </li>
+    <span class="math-step" aria-hidden="true">2</span>
+    <h3>Machine-checked Lean 4 formalization</h3>
+    <p>Lean checks the proof against pinned dependencies. The axiom audit limits theorem dependencies to <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. Statement controls check that the formal definitions and hypotheses express the intended problem and admit concrete examples.</p>
+    <span class="math-step" aria-hidden="true">3</span>
+    <h3>Independent external kernel verification</h3>
+    <p>Export the declared targets and replay their proof dependencies. Nanoda rechecks a Lean export with a separate kernel. The π case used Comparator to match statements and replay the main proof in Lean’s kernel.</p>
+    <span class="math-step" aria-hidden="true">4</span>
+    <h3>Cross-family paper-to-proof alignment audit</h3>
+    <p>Compare the paper line by line with the formal statements, including parameter domains, inequalities, and proof boundaries. Recheck claims against the Lean source when reviews across model families flag a discrepancy.</p>
+</ol>
+AI assists with drafting, proof engineering, and review. The evidence for a formal theorem is the Lean 4 kernel check with the audited standard axioms, backed by the case’s documented replay. Source guards apply to accepted proof files and exclude intentionally invalid negative test fixtures. The guarded files exclude <code>sorry</code>, <code>admit</code>, custom <code>axiom</code> declarations, <code>native_decide</code>, and <code>unsafe</code>.
+## Where a paper claim can drift {#alignment}
+The portable ensembles divide the review by task. <code>diophantine-transcendence-referee</code> examines the mathematical argument. <code>lean4-formalization-auditor</code> and <code>lean4-statement-and-axiom-audit</code> check the formal statements and their dependencies. <code>lean4-paper-alignment-redteam</code> and <code>research-claims-fact-checker</code> cross-check the LaTeX and PDF against those statements.
+<div class="math-alignment">
+  <article class="entry-card">
+    <h3>π and the strict threshold</h3>
+    <p>Comparator accepted the main theorem with ν &gt; 1. The deliberately altered control used ν ≥ 1. Comparator rejected it because the statement differed from the challenge. At ν = 1, rounding π times the denominator already gives approximations within the proposed bound.</p>
+  </article>
+    <h3>Ω and the scope of sharpness</h3>
+    <p>Lean checks the lower bound over ℚ(√2). The paper’s matching sharpness argument, which constructs infinitely many sufficiently close quadratic approximants, is explicitly paper-only.</p>
+</div>
+## How to independently verify {#independent-verification}
+<div class="math-verification-guide">
+  <ol>
+    <li>Check out the recorded proof revision and use the pinned toolchain and dependency manifest. The trig and Ω cases record unmodified upstream snapshots. The π main proof adapts five upstream <code>Approximation</code> files.</li>
+    <li>Build with Lake and run the linked axiom and statement checks. Compare the observed theorem dependencies with the three standard axioms and confirm the expected control outcomes.</li>
+    <li>Reproduce the replay for the specific case. For a Nanoda run, compute the export’s SHA-256 with <code>shasum -a 256</code> or <code>sha256sum</code> and compare it with the receipt for the same checkout, tools, and export roots. Also compare the checker outcome and declaration count.</li>
+  </ol>
+{% assign pi = site.data.mathematical_papers | where: "id", "same-base-pi" | first %}
+{% assign pi_blob = pi.repo | append: '/blob/' | append: pi.revision %}
+<section class="math-evidence" markdown="1" aria-labelledby="same-base-pi">
+### Same-base approximation to π {#same-base-pi}
+**Checked scope.** <code>OAI.PiExponent.SameBase.main</code> proves that for every integer base <var>g</var> ≥ 2 and real ν &gt; 1, all sufficiently large <var>n</var> and all integers <var>p</var> satisfy &#124;π − <var>p</var>/<var>g</var><sup><var>n</var></sup>&#124; &gt; (<var>g</var><sup><var>n</var></sup>)<sup>−ν</sup>. It also bounds runs of 0 and <var>g</var> − 1 by showing that each run ends within ⌈ε<var>n</var>⌉ digits for every ε &gt; 0 and all sufficiently large positions <var>n</var>.
+**Verification.** Lean 4 and local Linux Comparator cover the main theorem, with Nanoda disabled. Hosted CI run #48262301160 checks source hygiene, patch integrity, and PDF compilation.
+**Replay.** Apply <code>same-base.patch</code> to upstream <code>3344da59</code> to reproduce proof revision <code>62252c6d</code>. Build <code>OAI.NumberTheory.PiExponent.SameBase.Main</code>, run the axiom check in <code>checks/FinalChecks.lean</code>, and replay the main challenge and positive and negative controls with the pinned Linux Comparator harness.
+**Patch SHA-256** <code>b6ce2bdee1c66933d082f8da73e0b9216a5b754eac0c3caf45871ef1696608bc</code>
+- [Build instructions]({{ pi_blob }}/README.md) · [same-base.patch]({{ pi_blob }}/same-base.patch) · [checks/FinalChecks.lean]({{ pi_blob }}/checks/FinalChecks.lean) · [Comparator harness]({{ pi.repo }}/tree/{{ pi.revision }}/comparator/) · [Verification result]({{ pi_blob }}/RESULT.md) · [Hosted CI run]({{ pi.repo }}/actions/runs/48262301160)
+</section>
+{% assign trig = site.data.mathematical_papers | where: "id", "normalized-trig" | first %}
+{% assign trig_tree = trig.repo | append: '/blob/' | append: trig.revision %}
+<section class="math-evidence" markdown="1" aria-labelledby="normalized-trig">
+### Normalized inverse trigonometric functions {#normalized-trig}
+**Checked scope.** For natural <var>d</var> ≥ 1, Lean checks these targets and hypotheses.
+- <code>ridout_arctan_quadratic</code> covers arctan(<var>r</var>√<var>d</var>)/√<var>d</var> for rational <var>r</var> ≠ 0 with <var>r</var><sup>2</sup><var>d</var> distinct from 1, 3, and 1/3.
+- <code>ridout_arccos_quadratic</code> and <code>ridout_arcsin_quadratic</code> cover arccos(<var>r</var>)/√<var>d</var> and arcsin(<var>r</var>)/√<var>d</var> for rational <var>r</var>, <var>t</var> with &#124;<var>r</var>&#124; &lt; 1, <var>r</var> ≠ 0, <var>r</var><sup>2</sup> ≠ 1/4, and 1 − <var>r</var><sup>2</sup> = <var>d</var><var>t</var><sup>2</sup>.
+Each Ridout bound applies to every finite prime set and ε &gt; 0, all integers <var>p</var>, and sufficiently large positive written denominators <var>q</var>. The error exceeds <var>s</var><sub><var>S</var></sub>(<var>q</var>) · <var>q</var><sup>−(2 + ε)</sup>, where <var>s</var><sub><var>S</var></sub>(<var>q</var>) is the part supported on primes in <var>S</var>. The fixed-base and finite-prime variants give error &gt; <var>q</var><sup>−ν</sup> for 0 ≤ δ ≤ 1 and ν &gt; 1 + δ when the multiplier <var>c</var> or the prime-to-<var>S</var> part <var>q</var>/<var>s</var><sub><var>S</var></sub>(<var>q</var>) is at most <var>q</var><sup>δ</sup>. Fixed-base denominators have the form <var>c</var><var>b</var><sup><var>n</var></sup> with integers <var>b</var> ≥ 2 and <var>c</var> ≥ 1.
+**Verification.** Hosted Lean 4 run #48310238310 audited 35 declarations. A separate local Nanoda replay checked 116,088 declarations with zero errors. The local receipt in merged <code>d87b787f</code> identifies proof revision <code>1e770a30</code>.
+**Replay.** At the proof revision, follow the pinned build commands and run <code>lake env lean Axioms.lean</code> and <code>lake env lean Controls.lean</code>. Use the exporter and Nanoda revisions in the local receipt. Export the <code>#print axioms</code> targets from <code>ArctanPartlySmooth.Final</code> in file order, then run Nanoda with the receipt’s options and three permitted axioms.
+**Local export SHA-256** <code>ae726a7138f67dd73f4cdecb379d6192dbbeb390784b63c4d4bd9a42266fc8d7</code>
+- [Build instructions]({{ trig_tree }}/README.md#build--verification) · [Axioms.lean]({{ trig_tree }}/Axioms.lean) · [Controls.lean]({{ trig_tree }}/Controls.lean) · [Hosted Lean run]({{ trig.repo }}/actions/runs/48310238310) · [Local Nanoda receipt]({{ trig_tree }}/validation/candidate4b-lean4.txt)
+{% assign omega = site.data.mathematical_papers | where: "id", "lemniscate-period" | first %}
+{% assign omega_tree = omega.repo | append: '/blob/' | append: omega.revision %}
+<section class="math-evidence" markdown="1" aria-labelledby="lemniscate-period">
+### Approximation to the lemniscate period Ω {#lemniscate-period}
+**Checked scope.** <code>omega_partly_base</code> gives error &gt; <var>q</var><sup>−ν</sup> for all integer numerators and sufficiently large <var>q</var> = <var>c</var><var>b</var><sup><var>n</var></sup>, with integer base <var>b</var> ≥ 2, 1 ≤ <var>c</var> ≤ <var>q</var><sup>δ</sup>, 0 ≤ δ ≤ 1, and ν &gt; 1 + δ. <code>omega_quadratic_leveque_roth</code> gives error &gt; <var>H</var><sub><var>K</var></sub>(α)<sup>−(2 + ε)</sup> for each ε &gt; 0 and α in <var>K</var> = ℚ(√2) above a relative-height threshold. Its quotient form takes numerator and nonzero denominator in ℤ[√2], including pairs that represent rationals. Matching sharpness is paper-only.
+Milestone 7 also adds explicit thresholds that rule out tuples of distinct rational approximants with widely separated denominators. These cover partly smooth denominators, a dyadic specialization, and reduced fractions with two-sided finite-set restrictions. The quadratic bound still uses an existential height cutoff. [Milestone 7 statements]({{ omega_tree }}/README.md#explicit-siegellandau-separated-tuple-bounds)
+**Verification.** Milestone 7 is merged. Hosted Lean 4 run #48369844979 audited 90 declarations, including all 68 exported endpoints. Hosted Nanoda checked 124,945 declarations with zero errors.
+**Replay.** After cloning, run <code>git checkout 81293145</code> to use the merged Milestone 7 commit on <code>main</code>. It contains the same proof and replay inputs as proof head <code>292bf715</code>, whose file tree matches the hosted test merge <code>16acd261</code>. Follow the workflow to fetch the frozen dependency, build Lean and run the audits, then run <code>scripts/check_external_kernel.sh</code> with the pinned exporter, Nanoda checkout, and an output directory. The script exports the public endpoints listed in <code>Axioms.lean</code>, hashes the export, and invokes Nanoda.
+**Hosted export SHA-256** <code>99e384863a2d4f8f5c7e79155079ec12b779eb7cccbc6440e5f737f4580279c5</code>
+- [Axioms.lean]({{ omega_tree }}/Axioms.lean) · [Controls.lean]({{ omega_tree }}/Controls.lean) · [Replay workflow]({{ omega_tree }}/.github/workflows/lean.yml) · [Hosted Lean and Nanoda run]({{ omega.repo }}/actions/runs/48369844979) · [Hosted Nanoda receipt]({{ omega_tree }}/validation/milestone7-siegel-landau-lean4.txt)
+[Back to the mathematics papers]({{ '/research/' | relative_url }}#mathematical-research)
