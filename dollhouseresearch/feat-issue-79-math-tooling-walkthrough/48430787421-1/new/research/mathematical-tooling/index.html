@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mathematical Tooling & Formal Verification | Dollhouse Research</title>
+    <meta name="description" content="From mathematical exploration to Lean 4 kernel checking, independent replay, and auditing the claims in three research papers." />
+    <link rel="canonical" href="https://dollhouseresearch.com../../research/mathematical-tooling/" />
+<meta property="og:site_name" content="Dollhouse Research" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Mathematical Tooling &amp; Formal Verification | Dollhouse Research" />
+<meta property="og:description" content="From mathematical exploration to Lean 4 kernel checking, independent replay, and auditing the claims in three research papers." />
+<meta property="og:url" content="https://dollhouseresearch.com../../research/mathematical-tooling/" />
+<meta property="og:image" content="https://dollhouseresearch.com../../assets/images/social-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dollhouse Research building blocks for AI customization" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mathematical Tooling &amp; Formal Verification | Dollhouse Research" />
+<meta name="twitter:description" content="From mathematical exploration to Lean 4 kernel checking, independent replay, and auditing the claims in three research papers." />
+<meta name="twitter:image" content="https://dollhouseresearch.com../../assets/images/social-card.png" />
+<meta name="twitter:image:alt" content="Dollhouse Research building blocks for AI customization" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dollhouseresearch.com/#organization",
+      "name": "Dollhouse Research",
+      "legalName": "DollhouseMCP Inc.",
+      "url": "https://dollhouseresearch.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dollhouseresearch.com../../assets/images/dollhouse-org-brand.png"
+      },
+      "sameAs": [
+        "https://github.com/DollhouseMCP",
+        "https://www.npmjs.com/org/dollhousemcp",
+        "https://dollhousemcp.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dollhouseresearch.com/#website",
+      "url": "https://dollhouseresearch.com/",
+      "name": "Dollhouse Research",
+      "description": "Organization site for DollhouseMCP, MCP-AQL, Bridge, AILIS, and related projects.",
+      "publisher": { "@id": "https://dollhouseresearch.com/#organization" }
+    }
+  ]
+}
+</script>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../../assets/images/dollhouse-org-brand.svg?v=20260418a" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../assets/images/dollhouse-org-brand.png?v=20260401b" type="image/png" />
+    <link rel="apple-touch-icon" href="../../assets/images/dollhouse-org-brand.png?v=20260401b" />
+    <link rel="stylesheet" href="../../assets/css/site.css" />
+    <link rel="stylesheet" href="../../assets/css/atelier.css" />
+    <link rel="alternate" type="application/rss+xml" title="Dollhouse Research Blog" href="https://dollhouseresearch.com../../feed.xml" />
+  </head>
+  <body class="">
+    <div class="page-noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../assets/images/dollhouse-org-brand.svg?v=20260418a" alt="Dollhouse logo" />
+        <span>
+          <strong>Dollhouse Research</strong>
+          <em>Infrastructure and applied AI systems</em>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span class="sr-only" id="theme-toggle-label">Switch to dark mode</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../">Home</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../news-press/">News &amp; Press</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../research/">Research</a>
+        <a href="../../about/">About</a>
+        <a class="nav-key-link" href="https://dollhousemcp.com">DollhouseMCP.com</a>
+        <a class="nav-key-link" href="https://mcpaql.com">MCPAQL.com</a>
+        <a class="nav-key-link" href="https://collection.dollhousemcp.com/">Collection</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="prose math-walkthrough"><!-- cspell:words propext Nanoda redteam approximants Ridout arctan arccos arcsin leveque siegel siegellandau -->
+
+<p><a href="../../research/">Research</a></p>
+
+<h1 id="mathematical-tooling--formal-verification">Mathematical Tooling &amp; Formal Verification</h1>
+
+<p>How do we tell whether a claim in a paper is exactly what a proof establishes? We formalize the statement, check it in Lean 4, replay the proof within the scope of each verification run, and audit the paper against the checked result.</p>
+
+<ul class="math-links math-jump" role="list" aria-label="On this page">
+  <li><a href="#workflow">The four stages</a></li>
+  <li><a href="#alignment">Alignment examples</a></li>
+  <li><a href="#independent-verification">How to independently verify</a></li>
+</ul>
+
+<h2 id="workflow">From idea to checked claim</h2>
+
+<ol class="math-pipeline" role="list">
+  <li>
+    <span class="math-step" aria-hidden="true">1</span>
+    <h3>Idea exploration</h3>
+    <p>DollhouseMCP portable expert ensembles coordinate work across OpenAI Codex, Anthropic Claude, and Google Antigravity. They survey prior work, challenge candidate extensions, and identify dead ends before committing to a formal statement.</p>
+  </li>
+  <li>
+    <span class="math-step" aria-hidden="true">2</span>
+    <h3>Machine-checked Lean 4 formalization</h3>
+    <p>Lean checks the proof against pinned dependencies. The axiom audit limits theorem dependencies to <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. Statement controls check that the formal definitions and hypotheses express the intended problem and admit concrete examples.</p>
+  </li>
+  <li>
+    <span class="math-step" aria-hidden="true">3</span>
+    <h3>Independent external kernel verification</h3>
+    <p>Export the declared targets and replay their proof dependencies. Nanoda rechecks a Lean export with a separate kernel. The π case used Comparator to match statements and replay the main proof in Lean’s kernel.</p>
+  </li>
+  <li>
+    <span class="math-step" aria-hidden="true">4</span>
+    <h3>Cross-family paper-to-proof alignment audit</h3>
+    <p>Compare the paper line by line with the formal statements, including parameter domains, inequalities, and proof boundaries. Recheck claims against the Lean source when reviews across model families flag a discrepancy.</p>
+  </li>
+</ol>
+
+<p>AI assists with drafting, proof engineering, and review. The evidence for a formal theorem is the Lean 4 kernel check with the audited standard axioms, backed by the case’s documented replay. Source guards apply to accepted proof files and exclude intentionally invalid negative test fixtures. The guarded files exclude <code>sorry</code>, <code>admit</code>, custom <code>axiom</code> declarations, <code>native_decide</code>, and <code>unsafe</code>.</p>
+
+<h2 id="alignment">Where a paper claim can drift</h2>
+
+<p>The portable ensembles divide the review by task. <code>diophantine-transcendence-referee</code> examines the mathematical argument. <code>lean4-formalization-auditor</code> and <code>lean4-statement-and-axiom-audit</code> check the formal statements and their dependencies. <code>lean4-paper-alignment-redteam</code> and <code>research-claims-fact-checker</code> cross-check the LaTeX and PDF against those statements.</p>
+
+<div class="math-alignment">
+  <article class="entry-card">
+    <h3>π and the strict threshold</h3>
+    <p>Comparator accepted the main theorem with ν &gt; 1. The deliberately altered control used ν ≥ 1. Comparator rejected it because the statement differed from the challenge. At ν = 1, rounding π times the denominator already gives approximations within the proposed bound.</p>
+  </article>
+  <article class="entry-card">
+    <h3>Ω and the scope of sharpness</h3>
+    <p>Lean checks the lower bound over ℚ(√2). The paper’s matching sharpness argument, which constructs infinitely many sufficiently close quadratic approximants, is explicitly paper-only.</p>
+  </article>
+</div>
+
+<h2 id="independent-verification">How to independently verify</h2>
+
+<div class="math-verification-guide">
+  <ol>
+    <li>Check out the recorded proof revision and use the pinned toolchain and dependency manifest. The trig and Ω cases record unmodified upstream snapshots. The π main proof adapts five upstream <code>Approximation</code> files.</li>
+    <li>Build with Lake and run the linked axiom and statement checks. Compare the observed theorem dependencies with the three standard axioms and confirm the expected control outcomes.</li>
+    <li>Reproduce the replay for the specific case. For a Nanoda run, compute the export’s SHA-256 with <code>shasum -a 256</code> or <code>sha256sum</code> and compare it with the receipt for the same checkout, tools, and export roots. Also compare the checker outcome and declaration count.</li>
+  </ol>
+</div>
+
+<section class="math-evidence" aria-labelledby="same-base-pi">
+
+  <h3 id="same-base-pi">Same-base approximation to π</h3>
+
+  <p><strong>Checked scope.</strong> <code>OAI.PiExponent.SameBase.main</code> proves that for every integer base <var>g</var> ≥ 2 and real ν &gt; 1, all sufficiently large <var>n</var> and all integers <var>p</var> satisfy |π − <var>p</var>/<var>g</var><sup><var>n</var></sup>| &gt; (<var>g</var><sup><var>n</var></sup>)<sup>−ν</sup>. It also bounds runs of 0 and <var>g</var> − 1 by showing that each run ends within ⌈ε<var>n</var>⌉ digits for every ε &gt; 0 and all sufficiently large positions <var>n</var>.</p>
+
+  <p><strong>Verification.</strong> Lean 4 and local Linux Comparator cover the main theorem, with Nanoda disabled. Hosted CI run #48262301160 checks source hygiene, patch integrity, and PDF compilation.</p>
+
+  <p><strong>Replay.</strong> Apply <code>same-base.patch</code> to upstream <code>3344da599</code> to reproduce proof revision <code>62252c6d5</code>. Build <code>OAI.NumberTheory.PiExponent.SameBase.Main</code>, run the axiom check in <code>FinalChecks.lean</code>, and replay the main challenge and positive and negative controls with the pinned Linux Comparator harness.</p>
+
+  <p><strong>Patch SHA-256</strong> <code>b6ce2bdee1c66933d082f8da73e0b9216a5b754eac0c3caf45871ef1696608bc</code></p>
+
+</section>
+
+<section class="math-evidence" aria-labelledby="normalized-trig">
+
+  <h3 id="normalized-trig">Normalized inverse trigonometric functions</h3>
+
+  <p><strong>Checked scope.</strong> For natural <var>d</var> ≥ 1, Lean checks these targets and hypotheses.</p>
+
+  <ul>
+    <li><code>ridout_arctan_quadratic</code> covers arctan(<var>r</var>√<var>d</var>)/√<var>d</var> for rational <var>r</var> ≠ 0 with <var>r</var><sup>2</sup><var>d</var> distinct from 1, 3, and 1/3.</li>
+    <li><code>ridout_arccos_quadratic</code> and <code>ridout_arcsin_quadratic</code> cover arccos(<var>r</var>)/√<var>d</var> and arcsin(<var>r</var>)/√<var>d</var> for rational <var>r</var>, <var>t</var> with |<var>r</var>| &lt; 1, <var>r</var> ≠ 0, <var>r</var><sup>2</sup> ≠ 1/4, and 1 − <var>r</var><sup>2</sup> = <var>d</var><var>t</var><sup>2</sup>.</li>
+  </ul>
+
+  <p>Each Ridout bound applies to every finite prime set and ε &gt; 0, all integers <var>p</var>, and sufficiently large positive written denominators <var>q</var>. The error exceeds <var>s</var><sub><var>S</var></sub>(<var>q</var>) · <var>q</var><sup>−(2 + ε)</sup>, where <var>s</var><sub><var>S</var></sub>(<var>q</var>) is the part supported on primes in <var>S</var>. The fixed-base and finite-prime variants give error &gt; <var>q</var><sup>−ν</sup> for 0 ≤ δ ≤ 1 and ν &gt; 1 + δ when the multiplier <var>c</var> or the prime-to-<var>S</var> part <var>q</var>/<var>s</var><sub><var>S</var></sub>(<var>q</var>) is at most <var>q</var><sup>δ</sup>. Fixed-base denominators have the form <var>c</var><var>b</var><sup><var>n</var></sup> with integers <var>b</var> ≥ 2 and <var>c</var> ≥ 1.</p>
+
+  <p><strong>Verification.</strong> Hosted Lean 4 run #48310238310 audited 35 declarations. A separate local Nanoda replay checked 116,088 declarations with zero errors. The local receipt in merged <code>d87b787f</code> identifies proof revision <code>1e770a303d116f29242a48e9bd4061c6b9fdfed6</code>.</p>
+
+  <p><strong>Replay.</strong> At the proof revision, follow the pinned build commands and run <code>lake env lean Axioms.lean</code> and <code>lake env lean Controls.lean</code>. Use the exporter and Nanoda revisions in the local receipt. Export the <code>#print axioms</code> targets from <code>ArctanPartlySmooth.Final</code> in file order, then run Nanoda with the receipt’s options and three permitted axioms.</p>
+
+  <p><strong>Local export SHA-256</strong> <code>ae726a7138f67dd73f4cdecb379d6192dbbeb390784b63c4d4bd9a42266fc8d7</code></p>
+
+  <ul>
+    <li><a href="https://github.com/DollhouseMCP/arctan-partly-smooth/blob/d87b787f47877a3b2f18daa0efea33cfec16cc32/README.md#build--verification">Build instructions</a> · <a href="https://github.com/DollhouseMCP/arctan-partly-smooth/blob/d87b787f47877a3b2f18daa0efea33cfec16cc32/Axioms.lean">Axioms.lean</a> · <a href="https://github.com/DollhouseMCP/arctan-partly-smooth/blob/d87b787f47877a3b2f18daa0efea33cfec16cc32/Controls.lean">Controls.lean</a> · <a href="https://github.com/DollhouseMCP/arctan-partly-smooth/actions/runs/48310238310">Hosted Lean run</a> · <a href="https://github.com/DollhouseMCP/arctan-partly-smooth/blob/d87b787f47877a3b2f18daa0efea33cfec16cc32/validation/candidate4b-lean4.txt">Local Nanoda receipt</a></li>
+  </ul>
+
+</section>
+
+<section class="math-evidence" aria-labelledby="lemniscate-period">
+
+  <h3 id="lemniscate-period">Approximation to the lemniscate period Ω</h3>
+
+  <p><strong>Checked scope.</strong> <code>omega_partly_base</code> gives error &gt; <var>q</var><sup>−ν</sup> for all integer numerators and sufficiently large <var>q</var> = <var>c</var><var>b</var><sup><var>n</var></sup>, with integer base <var>b</var> ≥ 2, 1 ≤ <var>c</var> ≤ <var>q</var><sup>δ</sup>, 0 ≤ δ ≤ 1, and ν &gt; 1 + δ. <code>omega_quadratic_leveque_roth</code> gives error &gt; <var>H</var><sub><var>K</var></sub>(α)<sup>−(2 + ε)</sup> for each ε &gt; 0 and α in <var>K</var> = ℚ(√2) above a relative-height threshold. Its quotient form takes numerator and nonzero denominator in ℤ[√2], including pairs that represent rationals. Matching sharpness is paper-only.</p>
+
+  <p>Milestone 7 also adds explicit thresholds that rule out tuples of distinct rational approximants with widely separated denominators. These cover partly smooth denominators, a dyadic specialization, and reduced fractions with two-sided finite-set restrictions. The quadratic bound still uses an existential height cutoff. <a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/blob/812931454528363fd8485e6e27dd76af69b1d962/README.md#explicit-siegellandau-separated-tuple-bounds">Milestone 7 statements</a></p>
+
+  <p><strong>Verification.</strong> Milestone 7 is merged. Hosted Lean 4 run #48369844979 audited 90 declarations, including all 68 exported endpoints. Hosted Nanoda checked 124,945 declarations with zero errors.</p>
+
+  <p><strong>Replay.</strong> Use hosted checkout <code>16acd2619432986508f3e0d30b8ca6a5ac614be2</code> to reproduce the hosted digest. Follow the workflow to fetch the frozen dependency, build Lean and run the audits, then run <code>scripts/check_external_kernel.sh</code> with the pinned exporter, Nanoda checkout, and an output directory. The script exports the public endpoints listed in <code>Axioms.lean</code>, hashes the export, and invokes Nanoda.</p>
+
+  <p><strong>Hosted export SHA-256</strong> <code>99e384863a2d4f8f5c7e79155079ec12b779eb7cccbc6440e5f737f4580279c5</code></p>
+
+  <ul>
+    <li><a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/blob/812931454528363fd8485e6e27dd76af69b1d962/Axioms.lean">Axioms.lean</a> · <a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/blob/812931454528363fd8485e6e27dd76af69b1d962/Controls.lean">Controls.lean</a> · <a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/blob/812931454528363fd8485e6e27dd76af69b1d962/.github/workflows/lean.yml">Replay workflow</a> · <a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/actions/runs/48369844979">Hosted Lean and Nanoda run</a> · <a href="https://github.com/DollhouseMCP/lemniscate-partly-smooth/blob/812931454528363fd8485e6e27dd76af69b1d962/validation/milestone7-siegel-landau-lean4.txt">Hosted Nanoda receipt</a></li>
+  </ul>
+
+</section>
+
+<p><a href="../../research/#mathematical-research">Back to the mathematics papers</a></p>
+</main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 DollhouseMCP Inc DBA Dollhouse Research.
+      </p>
+      <p class="footer-links">
+        <a href="../../news-press/">News &amp; Press</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../research/">Research</a>
+        <a href="../../press-kit/">Press Kit</a>
+        <a href="../../about/">About</a>
+        <a href="https://dollhousemcp.com">DollhouseMCP.com</a>
+        <a href="https://mcpaql.com">MCPAQL.com</a>
+        <a href="https://collection.dollhousemcp.com/">Collection</a>
+      </p>
+    </footer>
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>
